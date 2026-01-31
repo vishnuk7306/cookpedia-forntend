@@ -1,0 +1,98 @@
+<app-header></app-header>
+<div class=" container  text-light">
+    <div class=" row align-items-center p-5 bg-success">
+        <div class=" col-lg-2"></div>
+        <div class="col-lg-5 ">
+            <h3 class="fw-bolder">The Easiest Way <br>
+                To Make Your <br>
+            Favorite Meal
+            </h3>
+            
+            <p style="text-align: justify;" class="fw-semibold mt-3">discover 100+ recipes in your hand with the best recipes. <br>help you to find the easiest way to cook.</p>
+            <a style="background-color: green;" class=" btn mt-3 text-light " routerLink="/recipes">Explore our Recipes</a>
+        </div>
+        <div class="col-lg-3">
+            <img style="width: 300px;"  src="https://www.pngmart.com/files/15/Food-Plate-Healthy-PNG.png" alt="">
+        </div>
+        <div class="col-lg-2"></div>
+       
+
+        
+
+    </div>
+    <!-- popular recipes -->
+     <div class=" my-5 p-5">
+        <h1 class=" text-dark">popular recipes of the week</h1>
+        <div class=" d-flex justify-content-between">
+            <p class="text-dark">our most popular recipes of the week</p>
+            <a routerLink="recipes">view</a>
+        </div>
+        <div class=" row my-3">
+           @for (recipes of allrecipes; track $index) {
+             <!-- each recipes card -->
+             <div class=" col-lg-4">
+                <div class="p-3">
+                 <img class=" card-img-top rounded-5" style="width: 300px;"  [src]="recipes.image" alt="no image">
+                 <div class=" card-body">
+                      <h5 class=" card-title text-dark">{{recipes.name}}</h5>
+                 </div>
+
+                </div>
+
+             </div>
+
+           }
+        </div>
+
+     </div>
+     <!-- banner -->
+       <div style="height: 400px; background-image: url(https://img.freepik.com/premium-photo/banner-barbecue-food-cooked-grill-shot-from-dark-background-place-text_1026535-2231.jpg?w=2000); background-size: cover;" class="row align-items-center my-5">
+        <div class=" col-lg-6"></div>
+         <div class=" col-lg-6">
+            <div class=" bg-light rounded p-5 w-75">
+                <h3 class=" text-dark fw-semibold">50+ Recipes that very quick and fast</h3>
+                <p class=" text-dark">find the perfect food ideas to start your day with the quick and easiest Way</p>
+
+            </div>
+         </div>
+
+       </div>
+       <!-- downloap app -->
+        <div style="height: 450px;" class=" my-5 row align-items-center text-light bg-success rounded p-5">
+            <div  class="col-lg-6">
+                <img class="ms-5" height="350px" src="https://www.pngplay.com/wp-content/uploads/9/Android-PNG-Clipart-Background.png" alt="no image">
+            </div>
+            <div class="col-lg-6 text-center">
+                <h1 class=" fw-bolder">Download App</h1>
+                <h5 class="my-3 fw-semibold">Download the app from app store or google play free for a better experiance
+
+                </h5>
+                <img width="150px" src="https://cdn.freebiesupply.com/logos/large/2x/google-play-download-android-app-logo-png-transparent.png" alt="">
+                 <img width="150px" src="https://logodix.com/logo/495333.png" alt="">
+                   
+            </div>
+
+        </div>
+<!-- client testimony -->
+        <div class="text-center my-5">
+            <h1 class=" text-dark">client testimonials</h1>
+            <marquee >
+                <div class="d-flex my-5">
+                    <!-- testimonals -->
+                    @for (item of approvedTestimony; track $index) {
+                         <div class="rounded border w-50 p-3 me-5 text-center bg-success">
+                        <h5 class=" text-light">{{item.name}}</h5>
+                        <p class="text-light text-center" style="white-space: normal; width: 100%; text-align: justify;">{{item.message}}</p>
+
+                     </div>
+                    }
+                     
+
+                </div>
+
+            </marquee>
+            
+
+        </div>
+</div>
+<app-footer></app-footer>

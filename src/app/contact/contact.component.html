@@ -1,0 +1,72 @@
+<app-header></app-header>
+<div style="height: 500px;" class=" d-flex justify-content-center align-items-center bg-success container">
+   <div class=" my-5">
+     <h1 class=" text-center mb-5 fw-bolder text-light">CONTACT US</h1>
+    <P class=" text-light"  style="text-align: center; font-size: 15px;"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae modi quis iste repudiandae sit architecto voluptate dolorem quasi saepe. <br> Totam minus quos eum accusantium reprehenderit deleniti quisquam iusto quae voluptatem!</P>
+
+   </div>
+</div>
+<div class=" container mt-5">
+   <div class=" row align-items-center">
+      <div class=" col-lg-6">
+         <h1>Get in touch</h1>
+         <p style="text-align: justify;">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo fugiat necessitatibus incidunt! Consequuntur quod mollitia, modi ab quidem corporis quaerat sunt quas rem dolores! Reprehenderit similique veniam officia est recusandae.
+         </p>
+           <div class=" d-flex align-items-center mb-3 ">
+          <div class=" bg-success text-center fs-3 me-4 rounded-circle"> <i  class="fa-solid fa-location-dot text-light   "></i></div>
+            <div>
+               <h3>Address</h3>
+               <p>NYC 4654,PO berlin</p>
+            </div>
+
+           </div>
+            <div class=" d-flex align-items-center  mb-3">
+          <div class=" bg-success text-center fs-3 me-4 rounded-circle"> <i class="fa-solid fa-phone text-light"></i></div>
+            <div>
+               <h3>phone</h3>
+               <p>6238003377</p>
+            </div>
+
+           </div>
+            <div class=" d-flex align-items-center ">
+          <div class=" bg-success text-center fs-3 me-4 rounded-circle"> <i class="fa-solid fa-envelope text-light"></i></div>
+            <div>
+               <h3>email</h3>
+               <p>vishnugmail.com</p>
+            </div>
+
+           </div>
+
+      </div>
+      <div class=" col-lg-6 p-5">
+         <div class=" border rounded shadow ">
+            <div class=" p-4">
+               <h1 class=" text-center mb-4">client testimony</h1>
+
+              <form [formGroup]="testimonialForm"  (ngSubmit)="addtestimony()">
+                   <input name="name" formControlName="name" class="form-control" type="text" placeholder="name">
+
+
+               <input name="email" formControlName="email" class="form-control mt-4" type="text" placeholder="email">
+
+
+             <div class=" mb-3 mt-4">
+               <textarea name="message" formControlName="message" class=" form-control " placeholder="message"></textarea>
+
+             </div>
+              <p style="text-align: center;">by submitting you agree to the terms and conditions of our websit we may use your details on our site</p>
+               <button type="submit" class=" mt-4 ms-auto btn btn-success">submit</button>
+               
+              </form>
+              
+
+            </div>
+
+         </div>
+
+      </div>
+
+   </div>
+
+</div>

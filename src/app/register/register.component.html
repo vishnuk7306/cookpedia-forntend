@@ -1,0 +1,60 @@
+<div style="min-height: 100vh;" class=" d-flex justify-content-center align-items-center my-5 p-5">
+    <div class=" row align-items-center">
+        
+        <div class=" col-lg-6">
+             <div class=" rounded border shadow p-5 ">
+            <h2 class=" text-center mb-4"><i class=" fa-solid fa-graduation-cap"></i>Cookpedia</h2>
+
+           <form [formGroup]="registerForm" (ngSubmit)="addRegister()">
+                <div class="form-floating mb-3">
+                    <input name="username" formControlName="username" type="text" class="form-control" id="floatingusername" placeholder="username">
+                        <label for="floatingusername">username</label>
+                        
+             @if (registerForm.get("username")?.errors && registerForm.get("username")?.touched ) {
+                  <div class=" fw-semibold text-danger">invalid username</div>
+             }
+
+            </div>
+
+
+            <div class="form-floating mb-3 ">
+                  <input name="email" formControlName="email" type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                     <label for="floatingInput">Email address</label>
+            </div>
+            <div class="form-floating">
+                    <input name="password" formControlName="password" type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                        <label for="floatingPassword">Password</label>
+            </div>
+            <button type="submit" class=" btn btn-success mt-3 w-100">register</button>
+    
+           </form>
+
+        </div>
+
+        </div>
+        <div class=" col-lg-6 p-5 ">
+            
+            <h1 class=" fw-bolder">CREATE NEW ACCOUNT</h1>
+            <p>what you will get?</p>
+            <ul>
+                <li>different recipes</li>
+                <li>easy way to make recipes</li>
+                <li>save your favorite recipes</li>
+                <li>download your recipes</li>
+            </ul>
+        
+       
+
+        </div>
+       
+
+
+       
+
+    </div>
+
+</div>
+
+
+
+       

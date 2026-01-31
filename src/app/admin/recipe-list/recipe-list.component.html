@@ -1,0 +1,56 @@
+<div class=" container-fluid">
+    <div class=" row">
+        <div class=" col-lg-2">
+            <app-sidebar></app-sidebar>
+
+        </div>
+        <div class=" col-lg-10">
+          <h1 class=" text-danger text-decoration-underline text-center"> All Recipe list</h1>
+
+          <div class=" d-flex justify-content-between mt-3">
+              <button routerLink="/admin/recipe/add" class=" btn btn-success">+ Add new Recipe</button>
+              <input [(ngModel)]="searchRecipe" class=" form-control w-25" placeholder="search recipe by name" type="text">
+          </div>
+
+
+       <table class=" table my-4 shadow p-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th> name</th>
+                <th>image</th>
+                <th>cuisine</th>
+                <th>... </th>
+            </tr>
+
+        </thead>
+        <tbody>
+           @for (item of allRecipes|search:searchRecipe ; track  $index; let i = $index  ) {
+             <tr>
+                <td>{{i+1}}</td>
+                 <td>{{item.name}}</td>
+                <td><img height="70px" width="70px" [src]="item.image" alt=""></td>
+                <td>{{item.cuisine}}</td>
+                <td>
+                    <div class=" d-flex">
+                         <button routerLink="/admin/recipe/{{item._id}}/edit" class=" btn btn-primary  me-1"><i class="fa-solid fa-pen-to-square"></i></button>
+                         <button (click)="deleteRecipe(item._id)"  class="btn btn-danger"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </td>
+               
+            </tr>
+           }
+           @if ((allRecipes|search:searchRecipe).length==0) {
+            <tr class=" text-danger fw-bolder">
+                recipe not found
+            </tr>
+           }
+           
+        </tbody>
+       </table>
+
+        </div>
+
+    </div>
+
+</div>

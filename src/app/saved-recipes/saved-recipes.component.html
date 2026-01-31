@@ -1,0 +1,37 @@
+<app-header></app-header>
+
+<div class=" container">
+    <div class=" row align-items-center justify-content-center p-5 text-light fw-semibold bg-success fs-1">
+        your saved recipes collection
+
+    </div>
+    <div class=" row my-4">
+        @if (savedRecipeDetails.length>0) {
+              @for (recipes of savedRecipeDetails; track $index) {
+             <!-- each recipes card -->
+             <div class=" col-lg-2">
+                <div class="p-3">
+                 <img routerLink="/recipes/{{recipes.recipeId}}/view" class=" card-img-top rounded-5" style="width: 200px;"  [src]="recipes.image" alt="no image">
+                 <div class=" card-body d-flex align-items-center justify-content-between">
+                      <h5 class=" card-title text-dark">{{recipes.name}}</h5>
+                      <button (click)="deleteSavedRecipe(recipes._id)" class=" btn btn-danger ms-5"><i class=" fa-solid fa-trash "></i></button>
+                 </div>
+
+                </div>
+
+             </div>
+
+           }
+
+        }@else {
+            <div class=" text-danger fw-semibold">collection is empty </div>
+        }
+
+    </div>
+
+</div>
+
+
+
+
+<app-footer></app-footer>

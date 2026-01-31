@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<div class=" container my-5">
+
+    <!-- profile update -->
+     <div class=" my-5 text-center">
+        <h1>my profile</h1>
+        <label class="my-2" >
+           <input (change)="getFile($event)" style="display: none;" type="file">
+           <img width="200px" [src]="profileImage" alt="no image">
+        </label>
+        <br>
+        <button (click)="updateprofile()" class=" btn btn-success m-3">update profile+</button>
+
+     </div>
+
+
+
+<!-- download list -->
+  <div class=" row align-items-center justify-content-center p-3 fw-semibold fs-1 bg-success text-light text-center">
+          <h1>All downloaded recipes list</h1>
+    </div>
+ <div class=" row my-3">
+   
+     @for (recipes of getDownloadRecipeDetails; track $index) {
+             <!-- each recipes card -->
+             <div class=" col-lg-2">
+                <div class="p-3">
+                 <img class=" card-img-top rounded-5" style="width: 200px;"  [src]="recipes.recipeImage" alt="no image">
+                 <div class=" card-body">
+                      <h5 class=" card-title text-dark">{{recipes.recipeName}}</h5>
+                 </div>
+
+                </div>
+
+             </div>
+
+           }
+ 
+
+ </div>
+
+</div>
+
+
+
+<app-footer></app-footer>
